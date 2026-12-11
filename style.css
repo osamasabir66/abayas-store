@@ -130,3 +130,12 @@ header{box-shadow:0 8px 24px -22px rgba(0,0,0,.5)}
 @media (prefers-reduced-motion:no-preference){.arches .arch{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}.arches .arch:nth-child(2){animation-delay:.12s}.arches .arch:nth-child(3){animation-delay:.24s}.fl{animation:bob 5s ease-in-out infinite}.fl.b{animation-delay:1.5s}}
 @media (prefers-reduced-motion:reduce){.mt{animation:none}}
 @media (max-width:860px){.fl{display:none}.promo{grid-template-columns:1fr;padding:36px 26px 0}.promo .pt{padding-bottom:10px}.pa{height:260px}.rvs{grid-template-columns:1fr}}
+.sbw{border-top:1px solid var(--line);background:var(--bg)}
+.sb{max-width:1200px;margin:0 auto;padding:10px 22px;display:flex;gap:12px;align-items:center}
+.sb input{flex:1;border:0;background:none;font:inherit;font-size:1.1rem;color:var(--ink);padding:10px 4px;outline:0}
+.sb button{background:none;border:0;width:40px;height:40px;border-radius:50%;display:grid;place-items:center}.sb button:hover{background:var(--sand)}
+.none{grid-column:1/-1;color:var(--muted);text-align:center;padding:50px 0}
+body.wopen .shade{opacity:1;pointer-events:auto}body.wopen #wdrawer{transform:none}
+.ln select{border:1px solid var(--line);border-radius:99px;padding:6px 10px;background:var(--bg);color:var(--ink);font:inherit;font-size:.88rem}
+.wadd,.wrm{border:1px solid var(--ink);background:none;border-radius:99px;padding:6px 14px;font-size:.88rem}
+.wadd{background:var(--btn);color:var(--btnt)}.wrm{border-color:var(--line);color:var(--muted)}

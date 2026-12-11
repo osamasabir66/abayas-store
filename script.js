@@ -1,4 +1,4 @@
-const PHONE="+923452604989";
+const PHONE="923452604989";
 let uid=0;
 /* Draws an illustrated abaya figure. Pass color and options. */
 function fig(c,o={}){
@@ -38,21 +38,21 @@ document.getElementById("storyArt").innerHTML=archHTML("#E3CDB4",{trim:"#5C4A3F"
 document.getElementById("cats").innerHTML=[["Abayas","#D8B4AE",{belt:1,trim:"#8A6A4F"}],["Jilbabs","#A9BFB2",{trim:"#8A6A4F"}],["Kaftans","#E3CDB4",{trim:"#5C4A3F"}],["Hijabs","#D9C7B5",{}]].map(([n,c,f])=>`<button class="cat" data-go="${n}">${archHTML(c,f)}<span>${n}</span></button>`).join("");
 document.getElementById("promoArt").innerHTML=archHTML("#E3CDB4",{trim:"#8A6A4F",belt:1})+archHTML("#C7A0B0",{trim:"#8A6A4F"});
 const mt=document.querySelector(".mt");mt.innerHTML+=mt.innerHTML;
-let cat="all",cart=[],wish=new Set();
+let cat="all",cart=[],wish=new Set(),query="";
 const tabs=document.getElementById("tabs"),grid=document.getElementById("grid");
 ["all","Abayas","Jilbabs","Kaftans","Hijabs"].forEach(c=>{const b=document.createElement("button");b.textContent=c==="all"?"All":c;b.dataset.c=c;b.onclick=()=>setCat(c);tabs.appendChild(b)});
-function setCat(c){cat=c;[...tabs.children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.c===c));draw()}
+function setCat(c){cat=c;query="";const q0=document.getElementById("q");if(q0)q0.value="";[...tabs.children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.c===c));draw()}
 function draw(){
- grid.innerHTML=P.map((x,i)=>({x,i})).filter(o=>cat==="all"||o.x.c===cat).map(({x,i})=>`<article class="card"><div class="arch pat" ${bgc(x.col)}>${x.t?`<span class="tag">${x.t}</span>`:""}${x.img?`<img src="${x.img}" alt="${x.n}">`:fig(x.col,x.f)}<button class="heart" data-h="${i}" aria-pressed="${wish.has(i)}" aria-label="Save to wishlist"><svg class="i"><use href="#heart"/></svg></button></div>
+ grid.innerHTML=P.map((x,i)=>({x,i})).filter(o=>(cat==="all"||o.x.c===cat)&&(!query||(o.x.n+" "+o.x.s+" "+o.x.c).toLowerCase().includes(query))).map(({x,i})=>`<article class="card"><div class="arch pat" ${bgc(x.col)}>${x.t?`<span class="tag">${x.t}</span>`:""}${x.img?`<img src="${x.img}" alt="${x.n}">`:fig(x.col,x.f)}<button class="heart" data-h="${i}" aria-pressed="${wish.has(i)}" aria-label="Save to wishlist"><svg class="i"><use href="#heart"/></svg></button></div>
  <h3>${x.n}</h3><div class="sub">${x.s}</div><div class="pr">${fmt(x.p)}${x.o?`<s>${fmt(x.o)}</s>`:""}</div>
  ${x.c==="Hijabs"?"":`<div class="sizes">${S.map((s,k)=>`<button aria-pressed="${k===2}" data-s="${s}">${s}</button>`).join("")}</div>`}
- <button class="add" data-i="${i}"><svg class="i"><use href="#bag"/></svg>Add to cart</button></article>`).join("");
+ <button class="add" data-i="${i}"><svg class="i"><use href="#bag"/></svg>Add to cart</button></article>`).join("")||'<p class="none">No items match your search. Try "abaya" or "kaftan".</p>';
 }
 grid.addEventListener("click",e=>{
  const sb=e.target.closest(".sizes button");
  if(sb){sb.parentNode.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b===sb));return}
  const h=e.target.closest(".heart");
- if(h){const i=+h.dataset.h;wish.has(i)?wish.delete(i):wish.add(i);h.setAttribute("aria-pressed",wish.has(i));const w=document.getElementById("wcnt");w.hidden=!wish.size;w.textContent=wish.size;return}
+ if(h){const i=+h.dataset.h;wish.has(i)?wish.delete(i):wish.add(i);h.setAttribute("aria-pressed",wish.has(i));wupd();return}
  const a=e.target.closest(".add");
  if(a){const i=+a.dataset.i,pr=a.previousElementSibling,sz=pr&&pr.classList.contains("sizes")?pr.querySelector('[aria-pressed="true"]').dataset.s:"One size";
   const f=cart.find(l=>l.i===i&&l.s===sz);f?f.q++:cart.push({i,s:sz,q:1});upd();open(true)}
@@ -66,10 +66,28 @@ function upd(){
 }
 document.getElementById("lines").addEventListener("click",e=>{const b=e.target.closest("button[data-k]");if(!b)return;const l=cart[+b.dataset.k];l.q+=+b.dataset.d;if(l.q<1)cart.splice(+b.dataset.k,1);upd()});
 const open=v=>document.body.classList.toggle("open",v);
-document.getElementById("open").onclick=()=>open(true);document.getElementById("close").onclick=()=>open(false);document.getElementById("shade").onclick=()=>open(false);
-document.addEventListener("keydown",e=>{if(e.key==="Escape")open(false)});
+document.getElementById("open").onclick=()=>{wshow(false);open(true)};document.getElementById("close").onclick=()=>open(false);document.getElementById("shade").onclick=()=>{open(false);wshow(false)};
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){open(false);wshow(false);if(!sbar.hidden)sopen(false)}});
 document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g){setCat(g.dataset.go);document.getElementById("shop").scrollIntoView()}});
 const wa="https://wa.me/"+PHONE+"?text="+encodeURIComponent("Assalam o Alaikum, I have a question about an abaya.");
 document.getElementById("wa2").href=wa;document.querySelectorAll(".wal").forEach(a=>a.href=wa);
-document.getElementById("sub").onclick=()=>{const v=document.getElementById("num").value.trim();document.getElementById("subm").textContent=v.includes("@")&&v.includes(".")?"Thanks, we will message you when new pieces arrive.":"Enter a valid email address."};
-setCat("all");upd();
+document.getElementById("sub").onclick=()=>{const v=document.getElementById("num").value.trim(),m=document.getElementById("subm");
+ if(!(v.includes("@")&&v.includes("."))){m.textContent="Enter a valid email address.";return}
+ const a=document.createElement("a");a.href="https://wa.me/"+PHONE+"?text="+encodeURIComponent("Hi Safwa, please add this email to your newsletter: "+v);a.target="_blank";a.rel="noopener";a.click();
+ m.textContent="Almost done. Send the WhatsApp message that just opened to join our list."};
+function wupd(){const w=document.getElementById("wcnt");w.hidden=!wish.size;w.textContent=wish.size;
+ document.getElementById("wlines").innerHTML=wish.size?[...wish].map(i=>{const x=P[i];return `<div class="ln"><div class="sw arch" ${bgc(x.col)}>${fig(x.col,x.f)}</div><div class="t"><div>${x.n}</div><small>${fmt(x.p)}</small><div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">${x.c==="Hijabs"?"":`<select data-sz="${i}" aria-label="Size">${S.map((z,k)=>`<option${k===2?" selected":""}>${z}</option>`).join("")}</select>`}<button class="wadd" data-i="${i}">Add to cart</button><button class="wrm" data-i="${i}">Remove</button></div></div></div>`}).join(""):'<div class="empty">No saved items yet.<br>Tap the heart on any abaya to save it here.</div>'}
+const wshow=v=>document.body.classList.toggle("wopen",v);
+document.getElementById("wbtn").onclick=()=>{open(false);wshow(true)};
+document.getElementById("wclose").onclick=()=>wshow(false);
+document.getElementById("wlines").addEventListener("click",e=>{
+ const a=e.target.closest(".wadd"),r=e.target.closest(".wrm");
+ if(a){const i=+a.dataset.i,sel=document.querySelector(`select[data-sz="${i}"]`),sz=sel?sel.value:"One size",f=cart.find(l=>l.i===i&&l.s===sz);f?f.q++:cart.push({i,s:sz,q:1});upd();wshow(false);open(true)}
+ if(r){wish.delete(+r.dataset.i);wupd();draw()}});
+const sbar=document.getElementById("sbar"),qi=document.getElementById("q");
+function sopen(v){sbar.hidden=!v;if(v)qi.focus();else{qi.value="";query="";draw()}}
+document.getElementById("sbtn").onclick=()=>sopen(sbar.hidden);
+document.getElementById("qx").onclick=()=>sopen(false);
+qi.addEventListener("input",()=>{query=qi.value.trim().toLowerCase();cat="all";[...tabs.children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.c==="all"));draw()});
+qi.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();document.getElementById("shop").scrollIntoView()}});
+setCat("all");upd();wupd();

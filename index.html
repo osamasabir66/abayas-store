@@ -29,8 +29,9 @@
 <header><div class="wrap">
 <nav class="menu"><a href="#shop" data-go="Abayas">Abayas</a><a href="#shop" data-go="Jilbabs">Jilbabs</a><a href="#shop" data-go="Kaftans">Kaftans</a><a href="#shop" data-go="all">New in</a></nav>
 <a class="logo" href="#top"><svg viewBox="0 0 24 24"><path d="M16 4a8 8 0 100 16 6.500 6.500 0 010-16z"/></svg>Safwa</a>
-<div class="tools"><button aria-label="Search"><svg class="i"><use href="#search"/></svg></button><button aria-label="Wishlist"><svg class="i"><use href="#heart"/></svg><span class="badge" id="wcnt" hidden>0</span></button><button id="open" aria-label="Open cart"><svg class="i"><use href="#bag"/></svg><span class="badge" id="cnt">0</span></button></div>
-</div></header>
+<div class="tools"><button id="sbtn" aria-label="Search"><svg class="i"><use href="#search"/></svg></button><button id="wbtn" aria-label="Wishlist"><svg class="i"><use href="#heart"/></svg><span class="badge" id="wcnt" hidden>0</span></button><button id="open" aria-label="Open cart"><svg class="i"><use href="#bag"/></svg><span class="badge" id="cnt">0</span></button></div>
+</div>
+<div class="sbw" id="sbar" hidden><div class="sb"><svg class="i"><use href="#search"/></svg><input id="q" type="search" placeholder="Search abayas, kaftans, jilbabs…" aria-label="Search products" autocomplete="off"><button id="qx" aria-label="Close search"><svg class="i"><use href="#x"/></svg></button></div></div></header>
 
 <main id="top">
 <div class="hero pat"><div class="wrap">
@@ -84,6 +85,7 @@
 </div><div class="copy">© 2026 Safwa. All rights reserved.</div></div></footer>
 
 <div class="shade" id="shade"></div>
+<aside class="drawer" id="wdrawer" aria-label="Wishlist"><div class="top"><h2 style="font-size:1.5rem">Your wishlist</h2><button id="wclose" aria-label="Close wishlist"><svg class="i"><use href="#x"/></svg></button></div><div class="lines" id="wlines"></div></aside>
 <aside class="drawer" aria-label="Cart"><div class="top"><h2 style="font-size:1.5rem">Your cart</h2><button id="close" aria-label="Close cart"><svg class="i"><use href="#x"/></svg></button></div>
 <div class="lines" id="lines"></div><div class="sum"><span>Total</span><b id="tot">$0</b></div>
 <a class="btn" id="chk" href="#"><svg class="i"><use href="#wa"/></svg>Order on WhatsApp</a></aside>
